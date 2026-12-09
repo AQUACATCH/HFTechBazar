@@ -31,6 +31,7 @@ export const Header = () => {
         <nav className="flex items-center gap-2">
           <NavLink to="/" end className={navLinkClass}>Kezdőlap</NavLink>
           <NavLink to="/products" className={navLinkClass}>Termékek</NavLink>
+          {isLoggedIn && <NavLink to="/addproduct" className={navLinkClass}>Hirdetés</NavLink>}
           {isLoggedIn ? (
             <div
               className={navLinkClass + ' flex items-center gap-2 cursor-pointer'}

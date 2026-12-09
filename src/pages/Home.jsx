@@ -4,13 +4,12 @@ import { CategoryCard } from '../components/CategoryCard'
 import { useState } from 'react'
 import { useEffect } from 'react'
 import { getCategories } from '../api'
+import { useContext } from 'react'
+import { CategoryContext } from '../Context/CategoryContext'
 
 export const Home = () => {
-  const [categs, setCategs] = useState(null)
-
-  useEffect(() => {
-    getCategories().then(setCategs)
-  }, [])
+  const {Categories, setCategories} = useContext(CategoryContext)
+  console.log(Categories);
   
   
   
@@ -35,7 +34,7 @@ export const Home = () => {
       <section>
         <h2 className="text-2xl font-bold mb-4">Kategóriák</h2>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          {categs && categs.map(c => <CategoryCard key={c.id} category={c} />)}
+          {Categories && Categories.map(c => <CategoryCard key={c.id} category={c} />)}
         </div>
       </section>
 

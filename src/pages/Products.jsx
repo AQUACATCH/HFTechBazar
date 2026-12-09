@@ -2,13 +2,11 @@ import React from 'react'
 import { useEffect } from 'react'
 import { useState } from 'react'
 import { getCategories } from '../api'
+import { useContext } from 'react'
+import { CategoryContext } from '../Context/CategoryContext'
 
 export const Products = () => {
-    const [categs, setCategs] = useState(null)
-
-    useEffect(() => {
-        getCategories().then(setCategs)
-    }, [])
+    const {Categories, setCategories} = useContext(CategoryContext)
 
 
     return (
@@ -28,7 +26,7 @@ export const Products = () => {
                 <button type="button" className="px-3 py-1.5 rounded-md text-sm bg-sky-500 text-slate-950 font-medium">
                     Összes
                 </button>
-                {categs && categs.map(c => (
+                {Categories && Categories.map(c => (
                     <button key={c.id} type="button" className="px-3 py-1.5 rounded-md text-sm bg-slate-800 text-slate-300 hover:bg-slate-700">
                         {c.name}
                     </button>
