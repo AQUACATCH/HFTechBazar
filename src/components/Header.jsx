@@ -2,6 +2,7 @@ import React from 'react'
 import { useContext } from 'react'
 import { NavLink, useNavigate } from 'react-router'
 import { UserContext } from '../Context/UserContext'
+import { CgProfile } from "react-icons/cg";
 import { useState } from 'react'
 
 export const Header = () => {
@@ -14,6 +15,8 @@ export const Header = () => {
 
   const { user, logoutUser, isLoggedIn } = useContext(UserContext)
   const [hover, setHover] = useState(false)
+  const [failedUrl, setFailedUrl] = useState(null)
+  const imgError = !!user?.photoURL && failedUrl === user.photoURL
 
   const handleLogout = () => {
     logoutUser()
@@ -34,14 +37,26 @@ export const Header = () => {
           {isLoggedIn && <NavLink to="/addproduct" className={navLinkClass}>Hirdetés</NavLink>}
           {isLoggedIn ? (
             <div
-              className={navLinkClass + ' flex items-center gap-2 cursor-pointer'}
+              className='px-3 py-2 rounded-md text-sm font-medium flex items-center gap-2 cursor-pointer'
             >
               <p
                 onMouseOver={() => setHover(true)}
                 onMouseOut={() => setHover(false)}
                 onClick={handleLogout}
                 className='text-slate-400 hover:text-slate-100'>{hover ? "Kijelentkezés" : user?.displayName}</p>
-              <img className='rounded-full w-[2rem]' src={user?.photoURL} alt="" />
+              <NavLink to='/profile'>
+                {user?.photoURL && !imgError ? (
+                  <img
+                    className='rounded-full w-8 h-8 object-cover transition-transform duration-200 ease-out hover:scale-125'
+                    src={user.photoURL}
+                    alt="Profilkép"
+                    referrerPolicy="no-referrer"
+                    onError={() => setFailedUrl(user.photoURL)}
+                  />
+                ) : (
+                  <CgProfile className='w-8 h-8 text-slate-400 transition-transform duration-200 ease-out hover:scale-125 hover:text-slate-100' />
+                )}
+              </NavLink>
             </div>
           ) : (
             <NavLink to="/login" className={navLinkClass}>Bejelentkezés</NavLink>
